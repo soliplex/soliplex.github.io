@@ -6047,6 +6047,51 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Operator alerts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#server-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Server alerts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watchdog-and-stuck-subprocesses" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Watchdog and Stuck Subprocesses
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Watchdog and Stuck Subprocesses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#network-filesystems-nfs-efs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Network filesystems (NFS, EFS)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -7390,22 +7435,29 @@ by default, or S3-compatible object storage (see
 </span><span id="__span-9-44"><a id="__codelineno-9-44" name="__codelineno-9-44" href="#__codelineno-9-44"></a><span class="c1"># HAIKU_OUTPUT_CHUNK_BYTES=65536        # size of one logged part</span>
 </span><span id="__span-9-45"><a id="__codelineno-9-45" name="__codelineno-9-45" href="#__codelineno-9-45"></a><span class="c1"># HAIKU_OUTPUT_FLUSH_SECONDS=30         # log pending output at least this often</span>
 </span><span id="__span-9-46"><a id="__codelineno-9-46" name="__codelineno-9-46" href="#__codelineno-9-46"></a><span class="c1"># HAIKU_OUTPUT_MAX_BYTES=0              # cap on logged output per stream; 0 = none</span>
-</span><span id="__span-9-47"><a id="__codelineno-9-47" name="__codelineno-9-47" href="#__codelineno-9-47"></a>
-</span><span id="__span-9-48"><a id="__codelineno-9-48" name="__codelineno-9-48" href="#__codelineno-9-48"></a><span class="c1"># Tracing (see Tracing with Logfire below)</span>
-</span><span id="__span-9-49"><a id="__codelineno-9-49" name="__codelineno-9-49" href="#__codelineno-9-49"></a><span class="c1"># LOGFIRE_TOKEN=...                     # or /run/secrets/logfire_token</span>
-</span><span id="__span-9-50"><a id="__codelineno-9-50" name="__codelineno-9-50" href="#__codelineno-9-50"></a><span class="c1"># LOGFIRE_SERVICE_NAME=ingester-agents</span>
-</span><span id="__span-9-51"><a id="__codelineno-9-51" name="__codelineno-9-51" href="#__codelineno-9-51"></a><span class="c1"># HAIKU_TRACE_WRAPPER=false             # join haiku-ingester&#39;s spans to the agent&#39;s trace</span>
-</span><span id="__span-9-52"><a id="__codelineno-9-52" name="__codelineno-9-52" href="#__codelineno-9-52"></a>
-</span><span id="__span-9-53"><a id="__codelineno-9-53" name="__codelineno-9-53" href="#__codelineno-9-53"></a><span class="c1"># S3-compatible storage. S3_ENDPOINT_URL is shared between urls_file reads</span>
-</span><span id="__span-9-54"><a id="__codelineno-9-54" name="__codelineno-9-54" href="#__codelineno-9-54"></a><span class="c1"># and the download store; the rest are the download store&#39;s credentials.</span>
-</span><span id="__span-9-55"><a id="__codelineno-9-55" name="__codelineno-9-55" href="#__codelineno-9-55"></a><span class="nv">S3_ENDPOINT_URL</span><span class="o">=</span>https://minio.example.com:9000
-</span><span id="__span-9-56"><a id="__codelineno-9-56" name="__codelineno-9-56" href="#__codelineno-9-56"></a><span class="c1"># S3_ACCESS_KEY_ID / S3_SECRET_ACCESS_KEY / S3_REGION -- omit to use the AWS</span>
-</span><span id="__span-9-57"><a id="__codelineno-9-57" name="__codelineno-9-57" href="#__codelineno-9-57"></a><span class="c1"># default credential chain (environment, instance role, profile).</span>
-</span><span id="__span-9-58"><a id="__codelineno-9-58" name="__codelineno-9-58" href="#__codelineno-9-58"></a><span class="c1"># S3_ALLOW_HTTP=true                  # required for an http:// endpoint</span>
+</span><span id="__span-9-47"><a id="__codelineno-9-47" name="__codelineno-9-47" href="#__codelineno-9-47"></a><span class="c1"># HAIKU_ABANDONED_LIMIT=20              # stuck subprocesses before every source is refused</span>
+</span><span id="__span-9-48"><a id="__codelineno-9-48" name="__codelineno-9-48" href="#__codelineno-9-48"></a>
+</span><span id="__span-9-49"><a id="__codelineno-9-49" name="__codelineno-9-49" href="#__codelineno-9-49"></a><span class="c1"># Watchdog (server only; see Watchdog and Stuck Subprocesses below)</span>
+</span><span id="__span-9-50"><a id="__codelineno-9-50" name="__codelineno-9-50" href="#__codelineno-9-50"></a><span class="c1"># WATCHDOG_PROBE_SECONDS=5              # how often it checks</span>
+</span><span id="__span-9-51"><a id="__codelineno-9-51" name="__codelineno-9-51" href="#__codelineno-9-51"></a><span class="c1"># WATCHDOG_STALL_SECONDS=120            # loop blocked this long: exit 70; 0 = watchdog off</span>
+</span><span id="__span-9-52"><a id="__codelineno-9-52" name="__codelineno-9-52" href="#__codelineno-9-52"></a><span class="c1"># WATCHDOG_RECONCILE_ALERT_SECONDS=300  # alert when the reconciler stops completing; 0 = off</span>
+</span><span id="__span-9-53"><a id="__codelineno-9-53" name="__codelineno-9-53" href="#__codelineno-9-53"></a><span class="c1"># WATCHDOG_RUN_ALERT_SECONDS=7200       # alert on a run or load still going; 0 = off</span>
+</span><span id="__span-9-54"><a id="__codelineno-9-54" name="__codelineno-9-54" href="#__codelineno-9-54"></a>
+</span><span id="__span-9-55"><a id="__codelineno-9-55" name="__codelineno-9-55" href="#__codelineno-9-55"></a><span class="c1"># Tracing (see Tracing with Logfire below)</span>
+</span><span id="__span-9-56"><a id="__codelineno-9-56" name="__codelineno-9-56" href="#__codelineno-9-56"></a><span class="c1"># LOGFIRE_TOKEN=...                     # or /run/secrets/logfire_token</span>
+</span><span id="__span-9-57"><a id="__codelineno-9-57" name="__codelineno-9-57" href="#__codelineno-9-57"></a><span class="c1"># LOGFIRE_SERVICE_NAME=ingester-agents</span>
+</span><span id="__span-9-58"><a id="__codelineno-9-58" name="__codelineno-9-58" href="#__codelineno-9-58"></a><span class="c1"># HAIKU_TRACE_WRAPPER=false             # join haiku-ingester&#39;s spans to the agent&#39;s trace</span>
 </span><span id="__span-9-59"><a id="__codelineno-9-59" name="__codelineno-9-59" href="#__codelineno-9-59"></a>
-</span><span id="__span-9-60"><a id="__codelineno-9-60" name="__codelineno-9-60" href="#__codelineno-9-60"></a><span class="c1"># Setting a bucket moves the download store into object storage. Accepts a</span>
-</span><span id="__span-9-61"><a id="__codelineno-9-61" name="__codelineno-9-61" href="#__codelineno-9-61"></a><span class="c1"># bare name or an s3://bucket/prefix URI. See Object Storage below.</span>
-</span><span id="__span-9-62"><a id="__codelineno-9-62" name="__codelineno-9-62" href="#__codelineno-9-62"></a><span class="c1"># DOWNLOAD_S3_BUCKET=my-documents</span>
+</span><span id="__span-9-60"><a id="__codelineno-9-60" name="__codelineno-9-60" href="#__codelineno-9-60"></a><span class="c1"># S3-compatible storage. S3_ENDPOINT_URL is shared between urls_file reads</span>
+</span><span id="__span-9-61"><a id="__codelineno-9-61" name="__codelineno-9-61" href="#__codelineno-9-61"></a><span class="c1"># and the download store; the rest are the download store&#39;s credentials.</span>
+</span><span id="__span-9-62"><a id="__codelineno-9-62" name="__codelineno-9-62" href="#__codelineno-9-62"></a><span class="nv">S3_ENDPOINT_URL</span><span class="o">=</span>https://minio.example.com:9000
+</span><span id="__span-9-63"><a id="__codelineno-9-63" name="__codelineno-9-63" href="#__codelineno-9-63"></a><span class="c1"># S3_ACCESS_KEY_ID / S3_SECRET_ACCESS_KEY / S3_REGION -- omit to use the AWS</span>
+</span><span id="__span-9-64"><a id="__codelineno-9-64" name="__codelineno-9-64" href="#__codelineno-9-64"></a><span class="c1"># default credential chain (environment, instance role, profile).</span>
+</span><span id="__span-9-65"><a id="__codelineno-9-65" name="__codelineno-9-65" href="#__codelineno-9-65"></a><span class="c1"># S3_ALLOW_HTTP=true                  # required for an http:// endpoint</span>
+</span><span id="__span-9-66"><a id="__codelineno-9-66" name="__codelineno-9-66" href="#__codelineno-9-66"></a>
+</span><span id="__span-9-67"><a id="__codelineno-9-67" name="__codelineno-9-67" href="#__codelineno-9-67"></a><span class="c1"># Setting a bucket moves the download store into object storage. Accepts a</span>
+</span><span id="__span-9-68"><a id="__codelineno-9-68" name="__codelineno-9-68" href="#__codelineno-9-68"></a><span class="c1"># bare name or an s3://bucket/prefix URI. See Object Storage below.</span>
+</span><span id="__span-9-69"><a id="__codelineno-9-69" name="__codelineno-9-69" href="#__codelineno-9-69"></a><span class="c1"># DOWNLOAD_S3_BUCKET=my-documents</span>
 </span></code></pre></div>
 <p>See <a href="#haiku-rag-loading">haiku-rag Loading</a> for what these settings do. The
 haiku-rag config file needs a further set of its own — model and service
@@ -7547,6 +7599,168 @@ root handlers (console, Logfire) unless <code>propagate: false</code> is set:</p
 built-in handler is on the root logger, and it drops every record that arrives
 within <code>SMTP_COOLDOWN</code> of the last one, so an alert can be lost behind a burst
 of errors.</p>
+<h4 id="server-alerts">Server alerts</h4>
+<p>The server also alerts on this logger about itself (see <a href="#watchdog-and-stuck-subprocesses">Watchdog and Stuck
+Subprocesses</a>). These records have no
+manifest fields; <code>alert</code> is one of:</p>
+<table>
+<thead>
+<tr>
+<th><code>alert</code></th>
+<th>Level</th>
+<th>Meaning</th>
+<th>The server...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fatal_exit</code></td>
+<td>CRITICAL</td>
+<td>the event loop was blocked in user space, or file descriptors ran out; <code>reason</code> says which</td>
+<td>exits with code 70</td>
+</tr>
+<tr>
+<td><code>loop_blocked_in_kernel</code></td>
+<td>CRITICAL</td>
+<td>the event loop is stuck in an uninterruptible kernel wait (<code>wchan</code> names it), usually storage</td>
+<td>keeps running</td>
+</tr>
+<tr>
+<td><code>loop_stalled</code></td>
+<td>CRITICAL</td>
+<td>the event loop is blocked, and the watchdog can't read its thread state to tell a kernel wait from a user-space block</td>
+<td>keeps running</td>
+</tr>
+<tr>
+<td><code>executor_stalled</code></td>
+<td>CRITICAL</td>
+<td>the default thread pool has run nothing for the stall time; outbound HTTP and DNS stall with it</td>
+<td>keeps running</td>
+</tr>
+<tr>
+<td><code>fds_high</code></td>
+<td>ERROR</td>
+<td>80% of the file descriptor limit is open (<code>open_fds</code>, <code>fd_limit</code>)</td>
+<td>exits at 95%</td>
+</tr>
+<tr>
+<td><code>heartbeat_stalled</code></td>
+<td>ERROR</td>
+<td>the manifest reconciler has not completed for <code>WATCHDOG_RECONCILE_ALERT_SECONDS</code>: nothing new is scheduled</td>
+<td>keeps running</td>
+</tr>
+<tr>
+<td><code>run_too_long</code></td>
+<td>ERROR</td>
+<td>a manifest run or haiku load (<code>worker</code>, <code>job</code>) has run past <code>WATCHDOG_RUN_ALERT_SECONDS</code>; everything behind it waits</td>
+<td>keeps running</td>
+</tr>
+<tr>
+<td><code>worker_restarted</code></td>
+<td>ERROR</td>
+<td>a queue worker task ended unexpectedly (<code>cause</code>)</td>
+<td>restarted it in-process</td>
+</tr>
+<tr>
+<td><code>worker_down</code></td>
+<td>CRITICAL</td>
+<td>it ended again within <code>WATCHDOG_RUN_ALERT_SECONDS</code> of the restart</td>
+<td>left it down: restart the service</td>
+</tr>
+<tr>
+<td><code>child_abandoned</code></td>
+<td>CRITICAL</td>
+<td>a haiku subprocess (<code>child_pid</code>) survived <code>SIGKILL</code></td>
+<td>refuses that source until it exits</td>
+</tr>
+<tr>
+<td><code>child_refused</code></td>
+<td>ERROR</td>
+<td>a haiku subprocess was not started because of an abandoned one</td>
+<td>keeps refusing, without re-alerting</td>
+</tr>
+<tr>
+<td><code>recovered</code></td>
+<td>INFO / WARNING</td>
+<td>the condition named in <code>recovered</code> has cleared</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Each condition alerts once, and again only after it has cleared.</p>
+<h3 id="watchdog-and-stuck-subprocesses">Watchdog and Stuck Subprocesses</h3>
+<p><code>/health</code> answers from the event loop, so it shows only that the loop can
+still serve a request. The server runs a watchdog thread that checks what
+<code>/health</code> can't, every <code>WATCHDOG_PROBE_SECONDS</code>:</p>
+<ul>
+<li><strong>The event loop.</strong> Blocked for <code>WATCHDOG_STALL_SECONDS</code> in user space (a
+  lock, a synchronous call), the server dumps every thread's stack to stderr,
+  alerts, and exits with code 70, so <code>restart: on-failure</code> starts a fresh
+  one. Blocked in an uninterruptible kernel wait -- thread state <code>D</code>, usually
+  a stalled network filesystem -- it alerts and keeps running instead: the
+  exit could not complete while the thread is stuck, and a new container
+  would block on the same storage. Telling the two apart needs
+  <code>/proc/self/task/&lt;tid&gt;/stat</code>. If the watchdog can't read it at startup on
+  Linux (a restrictive security policy, say), it logs a warning, and a
+  blocked loop then alerts <code>loop_stalled</code> but never exits.</li>
+<li><strong>The default thread pool</strong>, which <code>asyncio.to_thread</code>, <code>aiofiles</code> and
+  DNS lookups share: an alert if it runs nothing for the stall time.</li>
+<li><strong>File descriptors</strong>: an alert at 80% of the soft limit, an exit at 95%.</li>
+<li><strong>Progress</strong>: an alert when the manifest reconciler stops completing, and
+  when a manifest run or haiku load (post-process steps included) runs past
+  <code>WATCHDOG_RUN_ALERT_SECONDS</code>. Most manifests run from the cron, with
+  nobody waiting on a response, and a stuck run silently absorbs every later
+  run of its manifest while holding up all the others.</li>
+</ul>
+<p>A queue worker task that ends while the server runs is restarted in-process.
+<code>SIGUSR1</code> dumps every thread's stack to the container log without a restart.
+Send it as the server's own uid, <code>docker exec -u &lt;uid&gt; &lt;container&gt; kill -USR1
+&lt;pid&gt;</code>. With <code>cap_drop: [ALL]</code>, even root in the container has no
+<code>CAP_KILL</code>, so it can't signal another uid's process. <code>docker kill -s USR1
+&lt;container&gt;</code> signals pid 1, which reaches the server only if pid 1 is the
+server itself, or an init (such as tini) that forwards signals to it.
+<code>WATCHDOG_STALL_SECONDS=0</code> turns the watchdog off.</p>
+<p>The watchdog needs no capabilities. It reads only its own <code>/proc</code> entries
+and those of its children, and signals only its children, which run as the
+same uid. Under SELinux the children stay in the server's type. Don't
+start them through <code>su</code> or a setuid binary, or the kills fail.</p>
+<p>Only the loop and descriptor checks exit, and each exit uses one of the
+deployment's restarts: under <code>restart: "on-failure:5"</code> a fault that recurs
+five times leaves the container down, which is intended -- it needs a person.
+Route the <a href="#server-alerts">server alerts</a> somewhere that reaches one.
+<code>WATCHDOG_STALL_SECONDS</code> must exceed the longest synchronous call the loop
+legitimately makes; the default leaves a wide margin.</p>
+<p><strong>haiku subprocesses never outlive their run.</strong> Each runs in its own
+process group, and however its run ends -- finished, timed out, or cancelled
+-- the whole group is killed and the child reaped. One still alive 30 s after
+<code>SIGKILL</code> is stuck in the kernel, which nothing in-process can end: it is
+abandoned with a <code>child_abandoned</code> alert, and its source runs no new haiku
+subprocess (loads, maintenance, back-fills) until it exits. Past
+<code>HAIKU_ABANDONED_LIMIT</code> abandoned children, no source does, so a long storage
+outage cannot pile stuck processes up to the container's pids limit.</p>
+<h4 id="network-filesystems-nfs-efs">Network filesystems (NFS, EFS)</h4>
+<p>Everything above works on local disk, object storage and network
+filesystems alike, but a network filesystem changes what goes wrong:</p>
+<ul>
+<li><strong>Stalls freeze processes in the kernel.</strong> A stalled <code>hard</code> NFS mount (the
+  only safe kind: <code>soft</code> returns <code>EIO</code> mid-write and can corrupt files)
+  leaves every process touching it in state <code>D</code> until it recovers.
+  <code>SIGKILL</code> can't end most of those waits, a restart can't either, and a
+  container holding such a process can't finish stopping, so
+  <code>docker compose restart</code> may hang until the mount comes back. Wait for
+  the storage instead of spending restarts; the alerts above say what is
+  stuck.</li>
+<li><strong>A missing mount looks like an empty directory.</strong> Check the mount (a
+  sentinel file, or <code>mountpoint</code>) before starting the service.</li>
+<li><strong>Keep <code>STATE_DIR</code> on local disk.</strong> SQLite's WAL mode doesn't work on a
+  network filesystem, its locking depends on NFS locks behaving, and every
+  commit would be a network round trip on the event loop.</li>
+<li><strong><code>DOWNLOAD_DIR</code> on NFS</strong> is read and written by the server itself, on its
+  event loop and thread pool, so a stall there shows up as
+  <code>loop_blocked_in_kernel</code> or <code>executor_stalled</code>, and loads reading it as
+  <code>child_abandoned</code>. Size <code>WATCHDOG_STALL_SECONDS</code> above the time the
+  largest source's folder takes to list on that storage.</li>
+</ul>
 <h3 id="tracing-with-logfire">Tracing with Logfire</h3>
 <p>With a Logfire token (<code>LOGFIRE_TOKEN</code>, or the <code>logfire_token</code> secret at
 <code>/run/secrets/logfire_token</code>), <strong>the server</strong> sends its logs and traces to
