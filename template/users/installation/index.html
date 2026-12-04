@@ -6591,20 +6591,31 @@ read <code>.env</code>:</p>
 <!-- endif -->
 
 <h2 id="using-the-tui">Using the TUI</h2>
-<p>Soliplex includes an interactive terminal client. The backend image bundles it,
-so you can run it against the running stack without installing anything on the
-host:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>soliplex-tui<span class="w"> </span>--url<span class="w"> </span>http://localhost:8000
+<p>Soliplex includes an interactive terminal client. It ships in its own release
+image, <code>ghcr.io/soliplex/soliplex-tui</code>: the backend image has the
+<code>soliplex-tui</code> command but not the libraries it needs, so it cannot run there.
+Run the TUI image on the stack's network, so that it reaches the backend by
+its service name, without installing anything on the host:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--network<span class="w"> </span><span class="si">${</span><span class="nv">project_name</span><span class="si">}</span>_default<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span>ghcr.io/soliplex/soliplex-tui:<span class="si">${</span><span class="nv">soliplex_image_tag</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span>soliplex-tui<span class="w"> </span>--url<span class="w"> </span>http://backend:8000
 </span></code></pre></div>
+<!-- if:tui -->
+<p>This stack's <code>tui</code> service is built on the same image, so Compose can run the
+client from it too:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>tui<span class="w"> </span>soliplex-tui<span class="w"> </span>--url<span class="w"> </span>http://backend:8000
+</span></code></pre></div>
+<!-- endif -->
+
 <!-- if:tui -->
 <p>This stack also serves the same client as a web app via the <code>tui</code> service;
 nginx proxies it at <a href="https://${server_name}:${nginx_https}/tui/">https://${server_name}:${nginx_https}/tui/</a>.</p>
 <!-- endif -->
 
 <h2 id="everyday-commands">Everyday commands</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>build<span class="w"> </span>&lt;service&gt;<span class="w">   </span><span class="c1"># rebuild one image (backend, nginx, …)</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w">              </span><span class="c1"># stop (keeps the postgres_data volume)</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"> </span>-v<span class="w">           </span><span class="c1"># stop AND wipe the postgres volume</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>build<span class="w"> </span>&lt;service&gt;<span class="w">   </span><span class="c1"># rebuild one image (backend, nginx, …)</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w">              </span><span class="c1"># stop (keeps the postgres_data volume)</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"> </span>-v<span class="w">           </span><span class="c1"># stop AND wipe the postgres volume</span>
 </span></code></pre></div>
 <div class="admonition danger">
 <p class="admonition-title"><code>down -v</code> is destructive</p>

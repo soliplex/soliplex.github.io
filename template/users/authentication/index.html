@@ -3084,6 +3084,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="External provider">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rotating-a-providers-signing-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rotating a provider's signing key
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6107,6 +6124,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="External provider">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rotating-a-providers-signing-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rotating a provider's signing key
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6385,20 +6419,56 @@ removing an admin's user entry also removes their <code>admin_users</code> entry
 the provisioner, add its own service subject instead — see
 <a href="../operations/room-provisioning/service/">Room provisioning</a>.</p>
 <h3 id="key-rotation">Key rotation</h3>
-<p>Authelia's OIDC signing key and the server certificate are generated once
-and preserved across re-runs of <code>install_authelia.py</code>. To replace the
-signing key, delete
-<code>.secrets/authelia_oidc_issuer_private_key.gen</code> and
-<code>.secrets/authelia_oidc_issuer_certificate.pem</code> and re-run the install: it
-re-registers the provider entry and refreshes the backend's trust list. The
-server certificate is valid for a year; rotate it the same way, deleting
-<code>.secrets/authelia_tls_certificate.pem</code> and <code>.secrets/authelia_tls_key.gen</code>.</p>
+<p>Authelia's OIDC signing key and its server certificate are generated once,
+and re-running <code>install_authelia.py</code> keeps them. To replace either one,
+delete its files and re-run the installer with <code>--no-up</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Always pass <code>--no-up</code> when re-running the installer</p>
+<p>Without it, the installer also re-creates the admin user, which gives
+that user a new password. <code>--admin-email</code> is still required, but with
+<code>--no-up</code> it is not used.</p>
+</div>
+<p><strong>The signing key.</strong> The installer generates a new key, but it keeps an
+existing <code>authelia</code> provider entry, along with the old public key in it.
+Remove the entry first, so the installer writes it again with the new key.
+Stop the backend while you do this, so that it never loads the config
+without the entry:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>stop<span class="w"> </span>backend
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>rm<span class="w"> </span>.secrets/authelia_oidc_issuer_private_key.gen<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">   </span>.secrets/authelia_oidc_issuer_certificate.pem
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>python3<span class="w"> </span>&lt;skill&gt;/scripts/oidc_providers.py<span class="w"> </span>remove<span class="w"> </span>authelia
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>python3<span class="w"> </span>&lt;skill&gt;/scripts/install_authelia.py<span class="w"> </span>--admin-email<span class="w"> </span>&lt;admin<span class="w"> </span>email&gt;<span class="w"> </span>--no-up
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--force-recreate<span class="w"> </span>authelia
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w"> </span>backend
+</span></code></pre></div>
+<ul>
+<li><code>--force-recreate</code> is needed because the key reaches Authelia as a
+  Compose secret, and a container keeps the file it was created with: a
+  plain <code>restart</code> would keep signing with the old key.</li>
+<li><strong>If Authelia is the <code>/ingester/</code> sign-in provider and others remain</strong>,
+  <code>remove</code> needs <code>--signin-successor &lt;another id&gt;</code>. The installer makes
+  Authelia the sign-in provider again.</li>
+<li><strong>If Authelia was not the sign-in provider</strong>, the installer makes it one.
+  Set the previous one back with <code>oidc_providers.py signin &lt;id&gt;</code>.</li>
+<li>If the sign-in provider ends up different from where it started,
+  <code>docker compose restart nginx</code>.</li>
+<li><strong>The re-added entry goes to the end of <code>auth_systems</code></strong>, which moves its
+  login button last.</li>
+</ul>
+<p><strong>The server certificate</strong> is valid for a year. Replacing it leaves the
+provider entry alone; the installer replaces Authelia's block in the
+backend's trust list:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>rm<span class="w"> </span>.secrets/authelia_tls_certificate.pem<span class="w"> </span>.secrets/authelia_tls_key.gen
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python3<span class="w"> </span>&lt;skill&gt;/scripts/install_authelia.py<span class="w"> </span>--admin-email<span class="w"> </span>&lt;admin<span class="w"> </span>email&gt;<span class="w"> </span>--no-up
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--force-recreate<span class="w"> </span>authelia
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>docker<span class="w"> </span>compose<span class="w"> </span>restart<span class="w"> </span>backend
+</span></code></pre></div>
 <h2 id="external-provider">External provider</h2>
 <p>For a provider your organization already runs, use the skill's
 <code>scripts/oidc_providers.py</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python3<span class="w"> </span>&lt;skill&gt;/scripts/oidc_providers.py<span class="w"> </span>add<span class="w"> </span>--id<span class="w"> </span>&lt;id&gt;<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--title<span class="w"> </span><span class="s2">&quot;&lt;button label&gt;&quot;</span><span class="w"> </span>--server-url<span class="w"> </span>&lt;issuer<span class="w"> </span>URL&gt;<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--client-id<span class="w"> </span>&lt;client<span class="w"> </span>id&gt;<span class="w"> </span>--pem-file<span class="w"> </span>&lt;token-signing<span class="w"> </span>public<span class="w"> </span>key,<span class="w"> </span>PEM&gt;
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python3<span class="w"> </span>&lt;skill&gt;/scripts/oidc_providers.py<span class="w"> </span>add<span class="w"> </span>--id<span class="w"> </span>&lt;id&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--title<span class="w"> </span><span class="s2">&quot;&lt;button label&gt;&quot;</span><span class="w"> </span>--server-url<span class="w"> </span>&lt;issuer<span class="w"> </span>URL&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span>--client-id<span class="w"> </span>&lt;client<span class="w"> </span>id&gt;<span class="w"> </span>--pem-file<span class="w"> </span>&lt;token-signing<span class="w"> </span>public<span class="w"> </span>key,<span class="w"> </span>PEM&gt;
 </span></code></pre></div>
 <p>The script writes a public client (no client secret; soliplex always sends
 PKCE), so the provider just needs the callback registered:
@@ -6408,11 +6478,41 @@ scripted end to end only from the provider's side. Soliplex requires the
 provider to issue RS256 access tokens; until soliplex's web client stops
 expecting a refresh token (<code>soliplex/frontend#671</code>), a provider that sends
 none ends the session a few minutes before the access token expires.</p>
-<p>If a provider rotates its signing key, <code>soliplex</code> never fetches keys itself:
-fetch the new signing key and run
-<code>oidc_providers.py add</code> again with the same id and the new PEM, or remove and
-re-add it (<code>--signin-successor</code> names the provider that takes over the
-<code>/ingester/</code> sign-in while others remain).</p>
+<h3 id="rotating-a-providers-signing-key">Rotating a provider's signing key</h3>
+<p><code>soliplex</code> never fetches signing keys itself; the key is stored in the
+provider's entry, as <code>token_validation_pem</code>. When a provider rotates its
+key, fetch the new public key as a PEM file and replace the entry. <code>add</code>
+refuses an id that already exists, so remove the entry and add it back:</p>
+<ol>
+<li>Note the entry's <code>title</code>, <code>server_url</code>, <code>client_id</code> and <code>scope</code> in
+   <code>backend/environment/oidc/config.yaml</code>; <code>add</code> needs them again.</li>
+<li>Stop the backend, so it never loads the config while the entry is
+   missing. If it is the only provider, the backend would otherwise reload
+   into running <em>without</em> authentication until the entry is back.</li>
+<li>
+<p>Remove the entry, add it back with the new key, and start the backend:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>stop<span class="w"> </span>backend
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>python3<span class="w"> </span>&lt;skill&gt;/scripts/oidc_providers.py<span class="w"> </span>remove<span class="w"> </span>&lt;id&gt;
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>python3<span class="w"> </span>&lt;skill&gt;/scripts/oidc_providers.py<span class="w"> </span>add<span class="w"> </span>--id<span class="w"> </span>&lt;id&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span>--title<span class="w"> </span><span class="s2">&quot;&lt;title&gt;&quot;</span><span class="w"> </span>--server-url<span class="w"> </span>&lt;server_url&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span>--client-id<span class="w"> </span>&lt;client_id&gt;<span class="w"> </span>--pem-file<span class="w"> </span>&lt;new<span class="w"> </span>key,<span class="w"> </span>PEM&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="o">[</span>--scope<span class="w"> </span><span class="s2">&quot;&lt;scope&gt;&quot;</span><span class="o">]</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w"> </span>backend
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>If this provider is the <code>/ingester/</code> sign-in provider and others
+  remain</strong>, <code>remove</code> needs <code>--signin-successor &lt;another id&gt;</code>. Pass
+  <code>--signin</code> to <code>add</code> to make it the sign-in provider again. The sign-in
+  provider ends where it started, so nginx needs no restart.</p>
+</li>
+<li><strong>The re-added entry goes to the end of <code>auth_systems</code></strong>, which moves
+  its login button last.</li>
+<li><strong>An entry <code>oidc_providers.py</code> didn't write</strong>, for example one with a
+  <code>client_secret</code> or other hand edits, loses those fields this way. Replace
+  its <code>token_validation_pem</code> in <code>config.yaml</code> by hand instead; the backend
+  reloads the file by itself.</li>
+</ol>
 <h2 id="how-the-pieces-fit">How the pieces fit</h2>
 <ul>
 <li><code>backend/environment/oidc/config.yaml</code> — the <code>auth_systems</code> entries. With

@@ -6510,12 +6510,14 @@ non-zero for a database which cannot be migrated as it stands (unstamped,
 unreachable, or stamped by a newer release); <code>soliplex-cli audit databases
 /environment</code> gives the same verdict in one line per database. The bootstrap
 script is not part of the installed package, so it is fetched and run in one
-throwaway container. Use the tag matching the image's <code>soliplex</code>, and drop
-<code>--dry-run</code> to write the stamp:</p>
+throwaway container. The backend image has no <code>curl</code>, so Python fetches it.
+Use the tag matching the image's <code>soliplex</code>, and drop <code>--dry-run</code> to write
+the stamp:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>backend<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="s1">  curl -fsSL https://raw.githubusercontent.com/soliplex/soliplex/v0.82/scripts/bootstrap_alembic_version.py \</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="s1">    -o /tmp/bootstrap.py &amp;&amp;</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="s1">  /app/.venv/bin/python /tmp/bootstrap.py --installation-path /environment --dry-run&#39;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="s1">  /app/.venv/bin/python -c &quot;import sys, urllib.request; urllib.request.urlretrieve(*sys.argv[1:])&quot; \</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="s1">    https://raw.githubusercontent.com/soliplex/soliplex/v0.82/scripts/bootstrap_alembic_version.py \</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="s1">    /tmp/bootstrap.py &amp;&amp;</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="s1">  /app/.venv/bin/python /tmp/bootstrap.py --installation-path /environment --dry-run&#39;</span>
 </span></code></pre></div>
 <h3 id="the-ingesters-job-queue">The ingester's job queue</h3>
 <p><code>soliplex_ingester</code>, the haiku-ingester's job queue, is not an Alembic
@@ -6527,7 +6529,7 @@ failure prevents the ingester from serving.</p>
 0.97, assign existing rows to this namespace before starting the upgraded
 ingester. Back up <code>soliplex_ingester</code> first, then:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>stop<span class="w"> </span>haiku-ingester
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>build<span class="w"> </span>--pull<span class="w"> </span>haiku-ingester
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>pull<span class="w"> </span>haiku-ingester
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>haiku-ingester<span class="w"> </span>sh<span class="w"> </span>-ec<span class="w"> </span><span class="s1">&#39;</span>
 </span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="s1">  export INGESTER_DB_PASSWORD=&quot;$(cat /run/secrets/ingester_db_password)&quot;</span>
 </span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="s1">  exec haiku-ingester --config /app/haiku.rag.yaml queue migrate&#39;</span>
@@ -6541,6 +6543,10 @@ ingester. Back up <code>soliplex_ingester</code> first, then:</p>
 </span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="s">SQL</span>
 </span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>haiku-ingester
 </span></code></pre></div>
+<p>The ingester runs the published <code>haiku.rag-slim</code> image, so <code>pull</code>, not
+<code>build --pull</code>, fetches the upgraded release. A stack that builds its own
+ingester image instead (the commented-out <code>build:</code> block on the
+<code>haiku-ingester</code> service) uses <code>docker compose build --pull haiku-ingester</code>.</p>
 <p>This preserves queued jobs and source sync state. Keep the namespace stable
 after migration. For a shared queue, stop all its ingesters and assign rows
 by source id to each ingester's namespace instead of using the blanket

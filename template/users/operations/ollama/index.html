@@ -6396,7 +6396,10 @@ log as a model error:</p>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span>http://127.0.0.1:11434/api/tags<span class="w">      </span><span class="c1"># 200</span>
 </span></code></pre></div>
 <p>A TCP relay cannot paper over this: it forwards bytes and never sees the HTTP
-header. So <code>OLLAMA_BASE_URL</code> must carry a bare IP address.</p>
+header. So <code>OLLAMA_BASE_URL</code> must carry a bare IP address. The check applies
+only while Ollama listens on loopback; a server bound to <code>0.0.0.0</code> accepts any
+<code>Host</code>, which is why a name works in
+<a href="#option-3-run-ollama-inside-the-stack">Option 3</a>.</p>
 <div class="admonition note">
 <p class="admonition-title"><code>OLLAMA_ORIGINS</code> is a different setting</p>
 <p><code>OLLAMA_ORIGINS</code> controls CORS — the browser's <code>Origin</code> header. It has no
@@ -6534,9 +6537,17 @@ model by hand against <code>/v1/embeddings</code> instead. Tracked in
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>backend<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span>/app/.venv/bin/soliplex-cli<span class="w"> </span>ollama<span class="w"> </span>pull<span class="w"> </span>/environment<span class="w">   </span><span class="c1"># -n to preview</span>
 </span></code></pre></div>
-<p>To test the transport by itself, bypassing the installation config:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">&#39;HTTP %{http_code}\n&#39;</span><span class="w"> </span>http://172.17.0.1:11434/api/tags
+<p>To test the transport by itself, bypassing the installation config, request
+the model list at the container's <code>OLLAMA_BASE_URL</code>. The backend image has
+no <code>curl</code>, so this uses Python:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="s1">import os, urllib.error, urllib.request</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="s1">url = os.environ[&quot;OLLAMA_BASE_URL&quot;].rstrip(&quot;/&quot;) + &quot;/api/tags&quot;</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="s1">try:</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="s1">    print(&quot;HTTP&quot;, urllib.request.urlopen(url, timeout=10).status)</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="s1">except urllib.error.HTTPError as exc:</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="s1">    print(&quot;HTTP&quot;, exc.code)</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="s1">&#39;</span>
 </span></code></pre></div>
 <p><code>HTTP 200</code> means the address and the <code>Host</code> header are both acceptable. <code>403</code>
 means the URL uses a hostname — see

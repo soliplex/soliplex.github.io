@@ -6340,14 +6340,20 @@ skill into your agent. (When you run it in the next step, it also fetches the
 <h2 id="2-add-the-about-project-room">2. Add the <code>about-&lt;project&gt;</code> room</h2>
 <p>Ask your agent — using the <code>soliplex-concierge-installer</code> skill — to wire
 concierge into your stack, pointed at your Gitea owner and repo. The skill runs
-its bundled <code>apply.py</code> (previewing with a dry run, then applying), which creates
-the <strong><code>about-&lt;project&gt;</code></strong> room — hosting a <code>create_gitea_issue</code> tool and the
-<code>soliplex-concierge-room</code> skill — and merges the matching <code>installation.yaml</code>
-entries.</p>
+its bundled <code>install_concierge.py</code> (previewing with <code>--dry-run</code>, then
+applying), which creates the <strong><code>about-&lt;project&gt;</code></strong> room — hosting a
+<code>create_gitea_issue</code> tool and the <code>soliplex-concierge-room</code> skill — and merges
+the matching <code>installation.yaml</code> entries.</p>
 <h2 id="3-rebuild-the-backend">3. Rebuild the backend</h2>
-<p><code>apply.py</code> edits <code>backend/pyproject.toml</code>, <code>backend/Dockerfile</code>, <code>.env</code>, and
-<code>backend/environment/</code>, so rebuild and restart the backend to pick up the new
-dependency and configuration:</p>
+<p><code>install_concierge.py</code> adds the <code>soliplex-concierge</code> package to
+<code>backend/requirements.txt</code> and <code>backend/pyproject.toml</code>, adds the <code>GITEA_HOST</code>
+/ <code>GITEA_ACCESS_TOKEN</code> entries to <code>.env</code>, and writes the room, its skills and
+the <code>installation.yaml</code> entries under <code>backend/environment/</code>. It also writes
+the administrator's <code>scripts/gitea_issues.py</code>
+(see <a href="../concierge-admin/">Resolve room requests</a>). (On a stack old
+enough to have no <code>backend/requirements.txt</code>, it edits the <code>uv add</code> block in
+<code>backend/Dockerfile</code> instead.) Rebuild and restart the backend to pick up the
+new dependency and configuration:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build<span class="w"> </span>backend
 </span></code></pre></div>
 <p>The <code>about-&lt;project&gt;</code> room then appears in the room list.</p>

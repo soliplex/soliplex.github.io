@@ -2164,6 +2164,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="By hand">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-installed-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From the installed skill
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-a-clone" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From a clone
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2201,10 +2229,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#what-it-checks-before-writing-anything" class="md-nav__link">
+  <a href="#what-the-agent-checks-before-generating" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What it checks before writing anything
+        What the agent checks before generating
       </span>
     </span>
   </a>
@@ -6068,6 +6096,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="By hand">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-installed-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From the installed skill
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-a-clone" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From a clone
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6105,10 +6161,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#what-it-checks-before-writing-anything" class="md-nav__link">
+  <a href="#what-the-agent-checks-before-generating" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What it checks before writing anything
+        What the agent checks before generating
       </span>
     </span>
   </a>
@@ -6313,8 +6369,8 @@
 <h1 id="generate-a-project">Generate a project</h1>
 <p>You don't run this template repository directly — you generate your <strong>own</strong>
 Soliplex stack from it, then run and operate that generated project. A generated
-project gets its own project name, host ports, model choices, auth mode, and an
-installable Python package wired into the backend.</p>
+project gets its own project name, host ports, model choices, and an installable
+Python package wired into the backend.</p>
 <p>There are two ways to generate, both driven by the same generator
 (<code>skills/soliplex-template/scripts/generate_soliplex_project.py</code>, which renders
 the embedded Mako template under <code>skills/soliplex-template/assets/template/</code>
@@ -6327,21 +6383,45 @@ See <a href="#working-with-the-skill">Working with the skill</a> below for answe
 questions up front, what it checks, and what it asks you to decide; once the
 stack exists, <a href="../using-the-skill/">Using the skill</a> covers what else it can do.</p>
 <h2 id="by-hand">By hand</h2>
-<p>You can also run the generator directly:</p>
+<p>You can also run the generator directly, either from the installed skill or
+from a clone of this repository.</p>
+<h3 id="from-the-installed-skill">From the installed skill</h3>
+<p>With <code>&lt;skills&gt;</code> standing for your agent's skills directory:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Show every parameter and its default:</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv<span class="w"> </span>run<span class="w"> </span>skills/soliplex-template/scripts/generate_soliplex_project.py<span class="w"> </span>--print-defaults
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv<span class="w"> </span>run<span class="w"> </span>&lt;skills&gt;/soliplex-template/scripts/generate_soliplex_project.py<span class="w"> </span>--print-defaults
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Generate into a new directory from a params file:</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>uv<span class="w"> </span>run<span class="w"> </span>skills/soliplex-template/scripts/generate_soliplex_project.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>uv<span class="w"> </span>run<span class="w"> </span>&lt;skills&gt;/soliplex-template/scripts/generate_soliplex_project.py<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span>--out<span class="w"> </span>../my-stack<span class="w"> </span>--params<span class="w"> </span>params.json
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># Or create it inside a directory that collects your stacks; the project</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># directory is named for project_name:</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>uv<span class="w"> </span>run<span class="w"> </span>skills/soliplex-template/scripts/generate_soliplex_project.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>uv<span class="w"> </span>run<span class="w"> </span>&lt;skills&gt;/soliplex-template/scripts/generate_soliplex_project.py<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span>--parent<span class="w"> </span>~/stacks<span class="w"> </span>--params<span class="w"> </span>params.json
 </span></code></pre></div>
+<h3 id="from-a-clone">From a clone</h3>
+<p>A clone does not include the template the generator renders:
+<code>skills/soliplex-template/assets/template/</code> is built from the repository's
+own files and is not committed. Build it first, and again after pulling
+changes:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>run<span class="w"> </span>scripts/refresh_skill_template.py
+</span></code></pre></div>
+<p>Then run the generator with <code>--with-editable .</code>. The script declares its
+<code>soliplex-template</code> dependency inline, so plain <code>uv run</code> installs the
+package's latest release from PyPI. <code>--with-editable .</code> uses this clone's
+package instead, so the generator and the helpers it runs (such as secret
+generation) come from the same commit:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--with-editable<span class="w"> </span>.<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>skills/soliplex-template/scripts/generate_soliplex_project.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span>--out<span class="w"> </span>../my-stack<span class="w"> </span>--params<span class="w"> </span>params.json
+</span></code></pre></div>
+<p>The other flags and forms shown above work the same way.</p>
 <p><code>ollama_base_url</code> is the only value with no usable default; everything else
-falls back to a sensible default. Useful flags:</p>
+falls back to a sensible default. <code>--print-defaults</code> emits it as <code>null</code>, so
+replace it in a params file saved from that output:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">&quot;ollama_base_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://&lt;host&gt;:11434&quot;</span>
+</span></code></pre></div>
+<p>Useful flags:</p>
 <ul>
 <li><code>--interactive</code> — prompt for each parameter on stdin.</li>
 <li><code>--no-generate-secrets</code> — skip generating the stack's Docker secrets
@@ -6352,14 +6432,27 @@ falls back to a sensible default. Useful flags:</p>
 <li><code>--force</code> — allow writing into a non-empty target directory (with
   <code>--parent</code>, that means the project directory, not the parent).</li>
 </ul>
+<p>The script never contacts Ollama: it writes <code>ollama_base_url</code> into the stack's
+<code>.env</code> as given. The model checks <a href="#what-the-agent-checks-before-generating">described below</a>
+are done by the agent, so when you run the script by hand, a wrong URL or a
+missing model shows up only once the stack is running. To check first, list the
+models the server has:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>&lt;ollama_base_url&gt;/api/tags
+</span></code></pre></div>
+<p>Confirm that every model the stack will use appears there: <code>chat_model</code>,
+<code>chat_model_alt</code>, <code>title_model</code>, <code>rag_qa_model</code> and <code>rag_embed_model</code>. A params
+file only needs the values you change, so take any it leaves out from
+<code>--print-defaults</code>. Ollama lists each name with its tag, so a bare <code>llama3</code>
+matches <code>llama3:latest</code>. In Windows PowerShell 5.1, <code>curl</code> is an alias for
+<code>Invoke-WebRequest</code>; run <code>curl.exe</code> for the same output as above.</p>
 <h2 id="what-the-generated-project-adds">What the generated project adds</h2>
 <p>Beyond the stack itself, a generated project ships an <strong>installable Python
 library</strong> of its own, as a project directory under <code>src/</code>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>src/
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  &lt;package_name&gt;/         # this project
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    pyproject.toml
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    src/&lt;package_name&gt;/   # a demo tools.greeting and views.router
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    tests/unit/
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>src/
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  &lt;package_name&gt;/         # this project
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    pyproject.toml
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    src/&lt;package_name&gt;/   # a demo tools.greeting and views.router
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    tests/unit/
 </span></code></pre></div>
 <p>Every entry under <code>src/</code> has that shape, so <code>cd src/&lt;X&gt; &amp;&amp; uv sync &amp;&amp; uv run
 pytest</code> works the same for this project and for any repo the stack owner later
@@ -6374,13 +6467,13 @@ layout</a>, rung 0 of
 <a href="../../upgrades/">Upgrading an existing stack</a>.</p>
 <h2 id="working-with-the-skill">Working with the skill</h2>
 <p>Asked for a new stack, the agent interviews you, grouping related settings
-into one question each: location, project name, Ollama URL, host ports, auth
-mode, models, frontend and backend versions, the optional Gitea service, the
+into one question each: location, project name, Ollama URL, host ports,
+models, frontend and backend versions, the optional Gitea service, the
 optional code-execution sandbox, and whether to generate secrets and make an
 initial git commit.</p>
 <h3 id="answering-up-front">Answering up front</h3>
 <p>To skip questions, put the answers on the command that invokes the skill:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>/soliplex-template in=~/stacks project=acme ollama=http://192.168.1.20:11434 ports=default models=default
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>/soliplex-template in=~/stacks project=acme ollama=http://192.168.1.20:11434 ports=default models=default
 </span></code></pre></div>
 <ul>
 <li><code>key=value</code> sets one setting. <code>key</code> is a generator parameter name (see
@@ -6398,44 +6491,44 @@ asks them all. The agent asks about any token it does not recognize rather than
 guessing.</p>
 <details class="note">
 <summary>The full alias and group vocabulary</summary>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">&quot;_comment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Shortcut spellings for `/soliplex-template` generation (issue #92). Single source of truth for the alias/group vocabulary; read by the skill when resolving inline `key=value` tokens, NOT consumed by generate_soliplex_project.py. `aliases` map a friendly token to a generator parameter, with two special routing tokens that are NOT params.json entries: `where`/`output_dir` routes to `--out` (the project directory itself) and `in`/`parent_dir` routes to `--parent` (the directory to create the project in). `groups` name a set of parameters that a `&lt;group&gt;=default` token skips at their defaults. There are no secret parameters. Guarded against drift from the generator&#39;s DEFAULTS by tests/unit/scripts/test_aliases_manifest.py.&quot;</span><span class="p">,</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">&quot;aliases&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">&quot;where&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;output_dir&quot;</span><span class="p">,</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">&quot;in&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;parent_dir&quot;</span><span class="p">,</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="nt">&quot;project&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;project_name&quot;</span><span class="p">,</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">&quot;ollama&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ollama_base_url&quot;</span><span class="p">,</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="nt">&quot;auth&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;auth_mode&quot;</span><span class="p">,</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="nt">&quot;gitea&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;include_gitea&quot;</span><span class="p">,</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="nt">&quot;sandbox&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;enable_sandbox&quot;</span><span class="p">,</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="nt">&quot;frontend&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;frontend_version&quot;</span><span class="p">,</span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="nt">&quot;soliplex&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;soliplex_image_tag&quot;</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">  </span><span class="p">},</span>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">  </span><span class="nt">&quot;groups&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">    </span><span class="nt">&quot;ports&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">      </span><span class="s2">&quot;nginx_http&quot;</span><span class="p">,</span>
-</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">      </span><span class="s2">&quot;nginx_https&quot;</span><span class="p">,</span>
-</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">      </span><span class="s2">&quot;ingester_port&quot;</span><span class="p">,</span>
-</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">      </span><span class="s2">&quot;docling_port&quot;</span><span class="p">,</span>
-</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">      </span><span class="s2">&quot;postgres_port&quot;</span><span class="p">,</span>
-</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">      </span><span class="s2">&quot;backend_port&quot;</span><span class="p">,</span>
-</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">      </span><span class="s2">&quot;gitea_http_port&quot;</span><span class="p">,</span>
-</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">      </span><span class="s2">&quot;gitea_ssh_port&quot;</span>
-</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">    </span><span class="p">],</span>
-</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="w">    </span><span class="nt">&quot;models&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="w">      </span><span class="s2">&quot;chat_model&quot;</span><span class="p">,</span>
-</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="w">      </span><span class="s2">&quot;chat_model_alt&quot;</span><span class="p">,</span>
-</span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="w">      </span><span class="s2">&quot;title_model&quot;</span><span class="p">,</span>
-</span><span id="__span-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="w">      </span><span class="s2">&quot;rag_embed_model&quot;</span><span class="p">,</span>
-</span><span id="__span-3-30"><a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="w">      </span><span class="s2">&quot;rag_embed_dim&quot;</span><span class="p">,</span>
-</span><span id="__span-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="w">      </span><span class="s2">&quot;rag_qa_model&quot;</span><span class="p">,</span>
-</span><span id="__span-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a><span class="w">      </span><span class="s2">&quot;chunk_size&quot;</span>
-</span><span id="__span-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a><span class="w">    </span><span class="p">]</span>
-</span><span id="__span-3-34"><a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-3-35"><a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">&quot;_comment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Shortcut spellings for `/soliplex-template` generation (issue #92). Single source of truth for the alias/group vocabulary; read by the skill when resolving inline `key=value` tokens, NOT consumed by generate_soliplex_project.py. `aliases` map a friendly token to a generator parameter, with two special routing tokens that are NOT params.json entries: `where`/`output_dir` routes to `--out` (the project directory itself) and `in`/`parent_dir` routes to `--parent` (the directory to create the project in). `groups` name a set of parameters that a `&lt;group&gt;=default` token skips at their defaults. There are no secret parameters. Guarded against drift from the generator&#39;s DEFAULTS by tests/unit/scripts/test_aliases_manifest.py.&quot;</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">&quot;aliases&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="nt">&quot;where&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;output_dir&quot;</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="nt">&quot;in&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;parent_dir&quot;</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="nt">&quot;project&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;project_name&quot;</span><span class="p">,</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="nt">&quot;ollama&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ollama_base_url&quot;</span><span class="p">,</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="nt">&quot;auth&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;auth_mode&quot;</span><span class="p">,</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="nt">&quot;gitea&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;include_gitea&quot;</span><span class="p">,</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">    </span><span class="nt">&quot;sandbox&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;enable_sandbox&quot;</span><span class="p">,</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">    </span><span class="nt">&quot;frontend&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;frontend_version&quot;</span><span class="p">,</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">    </span><span class="nt">&quot;soliplex&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;soliplex_image_tag&quot;</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">  </span><span class="p">},</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">  </span><span class="nt">&quot;groups&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">    </span><span class="nt">&quot;ports&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">      </span><span class="s2">&quot;nginx_http&quot;</span><span class="p">,</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="w">      </span><span class="s2">&quot;nginx_https&quot;</span><span class="p">,</span>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="w">      </span><span class="s2">&quot;ingester_port&quot;</span><span class="p">,</span>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="w">      </span><span class="s2">&quot;docling_port&quot;</span><span class="p">,</span>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="w">      </span><span class="s2">&quot;postgres_port&quot;</span><span class="p">,</span>
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="w">      </span><span class="s2">&quot;backend_port&quot;</span><span class="p">,</span>
+</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="w">      </span><span class="s2">&quot;gitea_http_port&quot;</span><span class="p">,</span>
+</span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a><span class="w">      </span><span class="s2">&quot;gitea_ssh_port&quot;</span>
+</span><span id="__span-7-24"><a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a><span class="w">    </span><span class="p">],</span>
+</span><span id="__span-7-25"><a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a><span class="w">    </span><span class="nt">&quot;models&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-7-26"><a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a><span class="w">      </span><span class="s2">&quot;chat_model&quot;</span><span class="p">,</span>
+</span><span id="__span-7-27"><a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a><span class="w">      </span><span class="s2">&quot;chat_model_alt&quot;</span><span class="p">,</span>
+</span><span id="__span-7-28"><a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a><span class="w">      </span><span class="s2">&quot;title_model&quot;</span><span class="p">,</span>
+</span><span id="__span-7-29"><a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a><span class="w">      </span><span class="s2">&quot;rag_embed_model&quot;</span><span class="p">,</span>
+</span><span id="__span-7-30"><a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a><span class="w">      </span><span class="s2">&quot;rag_embed_dim&quot;</span><span class="p">,</span>
+</span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a><span class="w">      </span><span class="s2">&quot;rag_qa_model&quot;</span><span class="p">,</span>
+</span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a><span class="w">      </span><span class="s2">&quot;chunk_size&quot;</span>
+</span><span id="__span-7-33"><a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a><span class="w">    </span><span class="p">]</span>
+</span><span id="__span-7-34"><a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-7-35"><a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a><span class="p">}</span>
 </span></code></pre></div>
 </details>
-<h3 id="what-it-checks-before-writing-anything">What it checks before writing anything</h3>
+<h3 id="what-the-agent-checks-before-generating">What the agent checks before generating</h3>
 <ul>
 <li><strong>Models.</strong> The agent lists the models your Ollama server actually has and
   offers those, then sends each chosen model a one-token request, even with

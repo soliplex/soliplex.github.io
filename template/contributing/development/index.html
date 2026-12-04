@@ -6405,7 +6405,7 @@ repo day to day: the commands, the layout, and the release procedure.</p>
   fixtures, and by every command under a stack directory)</li>
 <li>Access to an Ollama server or other inference:  at a minimum,
   run Ollama even on a machine without supported GPU, and pull tiny
-  chat and embeddings models (e.g., <code>qwen3.5:4b</code>, <code>qwen3-embedding:0.6b</code>)
+  chat and embeddings models (e.g., <code>lfm3:latest</code>, <code>granite-embedding:30m</code>)
   for probing while generating.</li>
 </ul>
 <p>Worktrees, following the container convention:</p>
@@ -6421,8 +6421,15 @@ environment. If <code>uv</code> resolves a Python newer than the repo supports, 
 <code>.python-version</code> pin; see below).</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Working on the template from a checkout of this repo</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uv<span class="w"> </span>run<span class="w"> </span>scripts/refresh_skill_template.py<span class="w">     </span><span class="c1"># regenerate the embedded template</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>uv<span class="w"> </span>run<span class="w"> </span>scripts/generate_soliplex_project.py<span class="w">  </span><span class="c1"># drive the generator directly</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Drive the generator directly; &#39;--with-editable .&#39; runs it against this</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># checkout&#39;s soliplex-template package instead of the PyPI release</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>uv<span class="w"> </span>run<span class="w"> </span>--with-editable<span class="w"> </span>.<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span>skills/soliplex-template/scripts/generate_soliplex_project.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span>--out<span class="w"> </span>../my-stack<span class="w"> </span>--params<span class="w"> </span>params.json
 </span></code></pre></div>
+<p>See <a href="../../getting-started/generator/#from-a-clone">Generate a project</a> for
+the generator's parameters and flags.</p>
 <h2 id="daily-commands">Daily commands</h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests<span class="w">             </span><span class="c1"># full suite: unit + functional, 100% coverage required</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests<span class="w"> </span>--no-cov<span class="w">    </span><span class="c1"># skip the coverage gate when iterating</span>
@@ -6453,10 +6460,21 @@ the repo files themselves. The non-obvious paths:</p>
 <li><code>skills/soliplex-template/</code> — the skill source; its
   <code>assets/template/</code> is a gitignored build artifact, regenerated from the
   exemplars (never edit it directly)</li>
-<li><code>scripts/</code> — the generator, the refresh/build tooling, and the
-  per-stack helpers the generated stacks run
-  (<code>soliplex_config.py</code>, <code>rag_db.py</code>, <code>add_room.py</code>,
-  <code>migrate_*.py</code>, <code>src_projects.py</code>)</li>
+<li><code>skills/soliplex-template/scripts/</code> — the generator
+  (<code>generate_soliplex_project.py</code>) and the skill's helpers, run from the
+  installed skill against a stack (<code>add_room.py</code>, <code>rag_db.py</code>,
+  <code>soliplex_config.py</code>, <code>src_projects.py</code>, <code>oidc_providers.py</code>,
+  <code>install_authelia.py</code>, <code>authelia_users.py</code>, <code>provision_room.py</code>,
+  <code>migrate_layout.py</code>, <code>skill_versions.py</code>)</li>
+<li><code>scripts/</code> — two kinds of script:<ul>
+<li>copied into every generated stack, which runs them from its own
+  <code>scripts/</code>: <code>generate_secrets.py</code>, <code>generate_env.py</code>,
+  <code>init_gitea.py</code>, <code>migrate_rag_dbs.py</code>, <code>migrate_soliplex_dbs.py</code></li>
+<li>repo-only tooling, which never ships: <code>refresh_skill_template.py</code>,
+  <code>build_skill.py</code>, <code>lint_docs_anchors.py</code>,
+  <code>extract_version_pairings.py</code>, <code>lint_version_pairings.py</code></li>
+</ul>
+</li>
 <li><code>src/soliplex_template/</code> — the published Python package (the thin
   <code>soliplex-plumber</code> implementation behind the per-stack scripts)</li>
 <li><code>tests/functional/</code> — generation end-to-end (some fixtures require
@@ -6469,8 +6487,10 @@ repo sources, and
 <h2 id="documentation-sites">Documentation sites</h2>
 <ul>
 <li>This repo's site (<code>zensical.toml</code>) includes repo-only trees and is
-  built with <code>uv run zensical build --strict</code> — part of the pre-release
-  and pre-commit gates.</li>
+  built with <code>uv run zensical build --strict</code>. No pre-commit hook runs
+  it: CI does (<code>docs-lint.yaml</code>, on pull requests and pushes that touch
+  the docs), so run it yourself before pushing a docs change, and before
+  a release.</li>
 <li>A generated stack ships its own parameterized site under <code>docs/</code>,
   built the same way from the generated pages.</li>
 </ul>
@@ -6484,14 +6504,13 @@ from a squash-merged PR against <code>main</code>.</p>
 <ol>
 <li>Update <code>main</code> and open a new worktree for the release branch:</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># from `main` worktree</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>../vX.Y
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>../vX.Y.x
 </span></code></pre></div>
 <ol>
 <li>Capturing the changelog draft — the container's <code>release-notes/</code>
    directory (outside the repo) holds one draft per release:</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>../vX.Y
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>../vX.Y.x
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>git<span class="w"> </span>log<span class="w"> </span>vX.<span class="o">{</span>Y-1<span class="o">}</span>..HEAD<span class="w"> </span>&gt;<span class="w"> </span>../release-notes/soliplex-template-vX.Y.txt
 </span></code></pre></div>
 <p>Edit it down to a human-focused changelog; drop anything already
@@ -6515,7 +6534,7 @@ from a squash-merged PR against <code>main</code>.</p>
 <p>Tag and push:</p>
 </li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>tag<span class="w"> </span>-s<span class="w"> </span>-F<span class="w"> </span>../../release-notes/soliplex-template-vX.Y.txt<span class="w"> </span>vX.Y
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>tag<span class="w"> </span>-s<span class="w"> </span>-F<span class="w"> </span>../release-notes/soliplex-template-vX.Y.txt<span class="w"> </span>vX.Y
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>vX.Y.x<span class="w"> </span>vX.Y
 </span></code></pre></div>
 <ol>
@@ -6588,7 +6607,7 @@ pre-releases cut ahead of it, so it sorts before <code>vX.Y</code>:</p>
 <li>
 <p>Tag, push the tag, and publish the GitHub release from it, marked as a
    pre-release:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>git<span class="w"> </span>tag<span class="w"> </span>-s<span class="w"> </span>-F<span class="w"> </span>../../release-notes/soliplex-template-vX.YbN.txt<span class="w"> </span>vX.YbN
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>git<span class="w"> </span>tag<span class="w"> </span>-s<span class="w"> </span>-F<span class="w"> </span>../release-notes/soliplex-template-vX.YbN.txt<span class="w"> </span>vX.YbN
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>vX.YbN
 </span></code></pre></div>
 </li>
@@ -6606,7 +6625,7 @@ pre-releases cut ahead of it, so it sorts before <code>vX.Y</code>:</p>
 recent minor branch, in that branch's worktree:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>git<span class="w"> </span>cherry-pick<span class="w"> </span>&lt;pr-squash-merge-sha&gt;
 </span></code></pre></div>
-<p>Then a follow the same flow as the minor release above:
+<p>Then follow the same flow as the minor release above:
 - fresh changelog draft based on the most recent tag on the branch
 - version bump in <code>pyproject.toml</code> and <code>uv sync --all-groups</code>
 - commit

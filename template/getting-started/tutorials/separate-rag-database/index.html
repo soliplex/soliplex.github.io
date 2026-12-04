@@ -2487,10 +2487,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-point-a-cloned-room-at-it" class="md-nav__link">
+  <a href="#2-point-a-copy-of-a-room-at-it" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Point a cloned room at it
+        2. Point a copy of a room at it
       </span>
     </span>
   </a>
@@ -6001,10 +6001,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-point-a-cloned-room-at-it" class="md-nav__link">
+  <a href="#2-point-a-copy-of-a-room-at-it" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Point a cloned room at it
+        2. Point a copy of a room at it
       </span>
     </span>
   </a>
@@ -6244,11 +6244,11 @@ agent to create a standalone database — say a <code>handbook</code> from anoth
 of Markdown. The skill builds <code>rag/db/handbook.lancedb</code> as a one-off,
 independent of the ingester's database (and it refuses to overwrite the
 ingester's own database while that service is running).</p>
-<h2 id="2-point-a-cloned-room-at-it">2. Point a cloned room at it</h2>
+<h2 id="2-point-a-copy-of-a-room-at-it">2. Point a copy of a room at it</h2>
 <p class="skill-link"><a href="../../using-the-skill/#point-rooms-at-a-rag-database" title="The soliplex-template skill can do this for you"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72M14 7l3 3M5 6v4M19 14v4M10 2v2M7 8H3M21 16h-4M11 3H9"/></svg></span> Ask the agent</a></p>
-<p>Ask the agent to clone the <code>custom</code> room under a new id — say <code>handbook</code> — and
-wire that copy to the new database (<code>rag_lancedb_stem: "handbook"</code>) instead of
-the ingester's. Open the new room and ask a question answerable from the
+<p>Ask the agent to create a copy of the <code>custom</code> room under a new id — say
+<code>handbook</code> — and wire that copy to the new database
+(<code>rag_lancedb_stem: "handbook"</code>) instead of the ingester's. Open the new room and ask a question answerable from the
 <code>handbook</code> corpus: it answers from that database, while the <code>custom</code> room still
 uses the ingester's.</p>
 <p>A room is not limited to one: list both under <code>rag_databases</code> and a single

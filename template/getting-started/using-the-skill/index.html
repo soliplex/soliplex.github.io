@@ -6467,7 +6467,8 @@ and skills, for you to uncomment later.</p>
 fed from the room's uploads, access for that user alone, and its config
 committed to the stack's <code>src/rooms-provisioned</code> repository. It asks for the
 user's username (plus email and display name if known) and the room's name;
-the room id becomes <code>&lt;username&gt;:&lt;slug&gt;</code>.</p>
+the room id becomes <code>&lt;username&gt;--&lt;slug&gt;</code> (the separator is configurable; see
+<a href="../../users/operations/room-provisioning/command-line/">Room provisioning from the command line</a>).</p>
 <p>The provisioner needs an <code>admin_users</code> entry, which the stack's <code>stack-init</code>
 adds. If the entry is missing, the agent says so and offers to run
 <code>stack-init</code>.</p>
