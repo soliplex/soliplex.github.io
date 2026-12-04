@@ -2511,6 +2511,8 @@
       
         
       
+        
+      
     
     
     
@@ -2686,6 +2688,33 @@
     
   
   Move To Soliplex 0.93
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../upgrades/move-to-soliplex-0.94/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Move To Soliplex 0.94
 
     
   </span>
@@ -6631,10 +6660,10 @@ bind-mounts it read-only from the stack:</p>
   directory</li>
 <li><code>v&lt;release&gt;/</code>: everything else the client loads (<code>main.dart.js</code>,
   <code>flutter_bootstrap.js</code>, splash images, <code>version.json</code>), under a directory
-  named for the release tag with its build number (e.g. <code>v0.117.0+106/</code>)</li>
+  named for the release tag with its build number (e.g. <code>v0.121.1+112/</code>)</li>
 <li><code>favicon.png</code>, <code>icons/</code>, <code>manifest.json</code>: the root-level assets a browser
   asks for by fixed name</li>
-<li><code>.release-hash</code>: the release tag, as one line (e.g. <code>v0.117.0+106</code>)</li>
+<li><code>.release-hash</code>: the release tag, as one line (e.g. <code>v0.121.1+112</code>)</li>
 </ul>
 <p>The client is served at <code>/</code> (its <code>&lt;base href&gt;</code>) and calls the backend on the
 same origin, under <code>/api/</code>, which nginx proxies to <code>backend</code>. It has no runtime
@@ -6653,24 +6682,25 @@ alone.</p>
 <tbody>
 <tr>
 <td><code>&lt;major&gt;.&lt;minor&gt;</code></td>
-<td><code>0.117</code></td>
+<td><code>0.121</code></td>
 <td>Moving: follows the series' patch releases on <code>docker compose build --pull nginx</code></td>
 </tr>
 <tr>
 <td><code>&lt;major&gt;.&lt;minor&gt;.&lt;patch&gt;</code></td>
-<td><code>0.117.0</code></td>
+<td><code>0.121.1</code></td>
 <td>Exact: pins one release</td>
 </tr>
 <tr>
 <td><code>&lt;major&gt;.&lt;minor&gt;.&lt;patch&gt;-&lt;build&gt;</code></td>
-<td><code>0.117.0-106</code></td>
+<td><code>0.121.1-112</code></td>
 <td>Exact: pins one build of a release</td>
 </tr>
 </tbody>
 </table>
 <p>Client and backend releases are not independent. A newer client can need
-backend features (the 0.117 client's thread labels and thread search need
-soliplex 0.92 or later). When you change the tag, check the client's changelog
+backend features: the 0.117 client's thread labels and thread search need
+soliplex 0.92 or later, and the 0.121 client speaks AG-UI protocol 1.0, which
+needs soliplex 0.94. When you change the tag, check the client's changelog
 against the soliplex release in <code>backend/Dockerfile</code>, and move the two
 together when it asks for that.</p>
 <h3 id="caching-in-the-browser">Caching in the browser</h3>
@@ -6967,7 +6997,7 @@ Debian's newest nginx package, skip the cache, then recreate the container:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>nginx<span class="w"> </span>cat<span class="w"> </span>/app/build/web/.release-hash
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:<span class="si">${</span><span class="nv">nginx_http</span><span class="si">}</span>/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">&#39;v[^&quot;]*/flutter_bootstrap.js&#39;</span>
 </span></code></pre></div>
-<p>Both name the same release (<code>v0.117.0+106</code>, for instance). The <code>frontend-web</code>
+<p>Both name the same release (<code>v0.121.1+112</code>, for instance). The <code>frontend-web</code>
 image also records it, in its <code>org.opencontainers.image.version</code> label:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>image<span class="w"> </span>inspect<span class="w"> </span>ghcr.io/soliplex/frontend-web:<span class="si">${</span><span class="nv">frontend_version</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>--format<span class="w"> </span><span class="s1">&#39;{{ index .Config.Labels &quot;org.opencontainers.image.version&quot; }}&#39;</span>

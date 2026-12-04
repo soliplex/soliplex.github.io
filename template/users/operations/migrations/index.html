@@ -2511,6 +2511,8 @@
       
         
       
+        
+      
     
     
     
@@ -2686,6 +2688,33 @@
     
   
   Move To Soliplex 0.93
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../upgrades/move-to-soliplex-0.94/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Move To Soliplex 0.94
 
     
   </span>
@@ -6602,6 +6631,13 @@ stores by stem, e.g. <code>--db-name handbook</code> for <code>rag/db/handbook.l
 Migrating is idempotent — a store that needs nothing reports
 <code>No migrations pending</code> and is left alone — so re-running after a partial
 failure is safe, as is running it on a stack that turned out not to need it.</p>
+<p>Some upgrades need more than the ingester stopped. Two of them, <code>haiku.rag</code>
+0.113.0 and 0.114.0, rewrite the <code>documents</code> table and vacuum it with zero
+retention, which fails a reader that has the store open. The backend,
+<code>soliplex-dev</code> and <code>soliplex-provisioner</code> all have the stores open. Before
+applying those upgrades, take the whole stack down with <code>docker compose down</code>
+instead. The script still works, since its <code>haiku-rag</code> service needs no
+other service running.</p>
 <p>Back the stores up first if the corpus is expensive to rebuild. They are a bind
 mount, not a volume, so a plain copy taken while the ingester is stopped is
 enough:</p>

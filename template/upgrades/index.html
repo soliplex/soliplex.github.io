@@ -2513,6 +2513,8 @@
       
         
       
+        
+      
     
     
     
@@ -2688,6 +2690,33 @@
     
   
   Move To Soliplex 0.93
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./move-to-soliplex-0.94/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Move To Soliplex 0.94
 
     
   </span>
@@ -6169,6 +6198,8 @@
       
         
       
+        
+      
     
     
     
@@ -6281,6 +6312,12 @@ the section your stack is at, and work forward from there.</p>
 <td><code>v0.24</code></td>
 <td><a href="move-to-soliplex-0.93/">10</a></td>
 </tr>
+<tr>
+<td>soliplex 0.93</td>
+<td><code>backend/Dockerfile</code> builds <code>FROM ghcr.io/soliplex/soliplex-postgres:0.93</code></td>
+<td><code>v0.25</code></td>
+<td><a href="move-to-soliplex-0.94/">11</a></td>
+</tr>
 </tbody>
 </table>
 <div class="admonition note">
@@ -6373,7 +6410,7 @@ starts with the previous one unfinished.</p>
    run the skill's scripts (<code>src_projects.py</code>), and its generator
    renders the reference stack the rung compares against. The
    release this page describes is the right one for the newest rung
-   (10);  earlier rungs walk with the release that generated the
+   (11);  earlier rungs walk with the release that generated the
    shape the rung <em>lands on</em> — the stack's own manifest
    (<code>skill_source_commit</code> in <code>[tool.soliplex-template]</code>) names the
    release that generated it, the one the rung moving <em>from</em> it
@@ -6620,6 +6657,7 @@ rolls out is the <em>state</em>:  the migration steps the rung rehearsed run
 <li><a href="provisioner-on-concierge/">8: The provisioner on soliplex-concierge</a></li>
 <li><a href="room-id-forms-and-tracker-labels/">9: Room id forms and tracker labels</a></li>
 <li><a href="move-to-soliplex-0.93/">10: Move to soliplex 0.93</a></li>
+<li><a href="move-to-soliplex-0.94/">11: Move to soliplex 0.94</a></li>
 </ul>
 <details class="note">
 <summary>Appendix: the generated <code>soliplex</code> ↔ <code>haiku.rag-slim</code> pairing table</summary>
@@ -6641,6 +6679,26 @@ soliplex repo's release tags; do not edit. -->
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v0.94.1</td>
+<td><code>&gt;= 0.114.1, &lt; 0.115</code></td>
+</tr>
+<tr>
+<td>v0.94</td>
+<td><code>&gt;= 0.114.1, &lt; 0.115</code></td>
+</tr>
+<tr>
+<td>v0.93.3</td>
+<td><code>&gt;= 0.112.0, &lt; 0.113</code></td>
+</tr>
+<tr>
+<td>v0.93.2</td>
+<td><code>&gt;= 0.112.0, &lt; 0.113</code></td>
+</tr>
+<tr>
+<td>v0.93.1</td>
+<td><code>&gt;= 0.112.0, &lt; 0.113</code></td>
+</tr>
 <tr>
 <td>v0.93</td>
 <td><code>&gt;= 0.112.0, &lt; 0.113</code></td>
