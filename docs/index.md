@@ -20,8 +20,7 @@ graph TB
 
     subgraph "AI & Retrieval"
         PAI["Pydantic AI<br/>Agents"]
-        HR["Haiku RAG<br/>(LanceDB)"]
-        HS["Haiku Skills"]
+        HR["Haiku RAG<br/>(LanceDB)"]        
     end
 
 
@@ -54,8 +53,7 @@ graph TB
     TUI --> SX
     SX --> PAI
     SX --> MCP
-    PAI --> HR
-    PAI --> HS
+    PAI --> HR    
     LDB --> HR
 
     FS --> IA
@@ -108,7 +106,6 @@ Soliplex extension for LLM-driven, on-demand room requests: users ask a self-ser
 - [Overview](concierge/index.md)
 - [Room Setup](concierge/tasks/rooms/setup.md)
 - [Administering Requests](concierge/tasks/admin/index.md)
-- [Skills](concierge/skills/index.md)
 - [CLI Scripts](concierge/reference/cli.md)
 
 ## User Interfaces
