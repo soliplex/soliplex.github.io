@@ -6502,8 +6502,7 @@
 
     subgraph "AI &amp; Retrieval"
         PAI["Pydantic AI&lt;br/&gt;Agents"]
-        HR["Haiku RAG&lt;br/&gt;(LanceDB)"]
-        HS["Haiku Skills"]
+        HR["Haiku RAG&lt;br/&gt;(LanceDB)"]        
     end
 
 
@@ -6536,8 +6535,7 @@
     TUI --&gt; SX
     SX --&gt; PAI
     SX --&gt; MCP
-    PAI --&gt; HR
-    PAI --&gt; HS
+    PAI --&gt; HR    
     LDB --&gt; HR
 
     FS --&gt; IA
@@ -6578,7 +6576,6 @@
 - <a href="concierge/">Overview</a>
 - <a href="concierge/tasks/rooms/setup/">Room Setup</a>
 - <a href="concierge/tasks/admin/">Administering Requests</a>
-- <a href="concierge/skills/">Skills</a>
 - <a href="concierge/reference/cli/">CLI Scripts</a></p>
 <h2 id="user-interfaces">User Interfaces</h2>
 <h3 id="flutter-client">Flutter Client</h3>
