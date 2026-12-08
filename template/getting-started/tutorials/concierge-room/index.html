@@ -2672,6 +2672,8 @@
       
         
       
+        
+      
     
     
     
@@ -2874,6 +2876,33 @@
     
   
   Move To Soliplex 0.94
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../upgrades/move-to-soliplex-0.95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Move To Soliplex 0.95
 
     
   </span>
@@ -6365,18 +6394,20 @@ administrator to act on. This builds on
 <p>Install the
 <a href="https://github.com/soliplex/soliplex-concierge/releases/tag/installer-skill-latest"><code>soliplex-concierge-installer</code></a>
 skill into your agent. (When you run it in the next step, it also fetches the
-<code>soliplex-concierge-room</code> and <code>soliplex-docs</code> skills it depends on.)</p>
+<code>soliplex-docs</code> skill the room depends on.)</p>
 <h2 id="2-add-the-about-project-room">2. Add the <code>about-&lt;project&gt;</code> room</h2>
 <p>Ask your agent — using the <code>soliplex-concierge-installer</code> skill — to wire
 concierge into your stack, pointed at your Gitea owner and repo. The skill runs
 its bundled <code>install_concierge.py</code> (previewing with <code>--dry-run</code>, then
-applying), which creates the <strong><code>about-&lt;project&gt;</code></strong> room — hosting a
-<code>create_gitea_issue</code> tool and the <code>soliplex-concierge-room</code> skill — and merges
-the matching <code>installation.yaml</code> entries.</p>
+applying), which creates the <strong><code>about-&lt;project&gt;</code></strong> room — hosting the
+<code>room_request_form</code> and <code>create_gitea_issue</code> tools and the <code>soliplex-docs</code>
+skill — and merges the matching <code>installation.yaml</code> entries. Among them is
+<code>meta.run_input_fixups</code>, which turns a submitted request form into a message
+for the room's agent; it needs soliplex 0.95 or later.</p>
 <h2 id="3-rebuild-the-backend">3. Rebuild the backend</h2>
 <p><code>install_concierge.py</code> adds the <code>soliplex-concierge</code> package to
 <code>backend/requirements.txt</code> and <code>backend/pyproject.toml</code>, adds the <code>GITEA_HOST</code>
-/ <code>GITEA_ACCESS_TOKEN</code> entries to <code>.env</code>, and writes the room, its skills and
+/ <code>GITEA_ACCESS_TOKEN</code> entries to <code>.env</code>, and writes the room, its skill and
 the <code>installation.yaml</code> entries under <code>backend/environment/</code>. It also writes
 the administrator's <code>scripts/gitea_issues.py</code>
 (see <a href="../concierge-admin/">Resolve room requests</a>). (On a stack old
@@ -6391,7 +6422,13 @@ new dependency and configuration:</p>
 <blockquote>
 <p>Please open a room called "research" for the research team.</p>
 </blockquote>
-<p>The room's agent calls its <code>create_gitea_issue</code> tool and files the request.</p>
+<p>The room's agent shows a request form in its reply, filled in with what you
+have already said, and asks for the rest: the documents the room should draw
+from, who should have access, and any tools or skills it should provide.
+Submit the form, and the agent files the request with its
+<code>create_gitea_issue</code> tool and gives you the issue's link. The form needs a web
+client that draws A2UI surfaces (<code>frontend-web</code> 0.122 or later); answering in
+text instead works too.</p>
 <h2 id="5-confirm-the-request-in-gitea">5. Confirm the request in Gitea</h2>
 <p>In the Gitea web UI, open the tracking repo's <strong>Issues</strong> — your request is
 there, labelled <code>new-room</code>, ready for an administrator to act on.</p>
