@@ -6410,7 +6410,7 @@ since either would hold it back until that file downloads:</p>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 </span></code></pre></div>
 <p>After a web sign-in the backend sends the browser to
-<code>#/auth/callback?token=…</code>. The script takes the tokens out of the address bar
+<code>#/auth/callback?state=…&amp;token=…</code>. The script takes the tokens out of the address bar
 before the app starts downloading, instead of leaving them there until Flutter
 boots. Without it, sign-in still works, but the tokens stay visible for that
 time and the app logs an error that names <code>web/index.html</code> and this document.</p>
